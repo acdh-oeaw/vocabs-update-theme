@@ -304,7 +304,10 @@ function schemeRoot(schemes) {
         text: theDomainLabel, 
         // note that the class 'domain' will make sure the node will be sorted _before_ others
         // (see the 'sort' function at the end)
-        a_attr : { "href" : vocab + '/' + lang + '/page/?uri=' + theDomain.uri, 'class': 'domain'},
+        a_attr: {
+            "href" : vocab + '/' + lang + '/page/?uri=' + encodeURIComponent(theScheme.uri),
+            'class': 'domain'
+        },
         uri: theDomain.uri,
         children: [],
         state: { opened: false } 
@@ -321,7 +324,10 @@ function schemeRoot(schemes) {
             domainObject.children.push(
             {
               text: theSchemeLabel,
-              a_attr:{ "href" : vocab + '/' + lang + '/page/?uri=' + theScheme.uri, 'class': 'scheme'},
+              a_attr: {
+                  "href" : vocab + '/' + lang + '/page/?uri=' + encodeURIComponent(theScheme.uri),
+                  'class': 'scheme'
+              },
               uri: theScheme.uri,
               children: true,
               state: { opened: false } 
@@ -346,7 +352,10 @@ function schemeRoot(schemes) {
         topArray.push(
             {
               text:theSchemeLabel,
-              a_attr:{ "href" : vocab + '/' + lang + '/page/?uri=' + theScheme.uri, 'class': 'scheme'},
+              a_attr: {
+                  "href" : vocab + '/' + lang + '/page/?uri=' + encodeURIComponent(theScheme.uri),
+                  'class': 'scheme'
+              },
               uri: theScheme.uri,
               children: true,
               state: { opened: false } 
